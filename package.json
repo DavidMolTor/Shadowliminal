@@ -1,0 +1,26 @@
+{
+    "name": "shadowliminal",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "preview": "vite preview",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "typecheck": "tsc --noEmit",
+        "prepare": "husky"
+    },
+    "devDependencies": {
+        "@types/three": "^0.187.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^17.7.0",
+        "prettier": "3.10.2",
+        "typescript": "~7.0.2",
+        "vite": "^8.4.0"
+    },
+    "dependencies": {
+        "three": "^0.187.0"
+    }
+}
