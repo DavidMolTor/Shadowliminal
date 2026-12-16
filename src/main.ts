@@ -2,6 +2,12 @@ import * as THREE from 'three';
 import { createFirstPersonControls } from './controls';
 import { createRoom } from './environment/room';
 import { createLight } from './environment/lights';
+import {
+    createBox1,
+    createSphere1,
+    createCylinder,
+    createTetrahedron,
+} from './interactive_objects';
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -18,6 +24,22 @@ scene.add(room);
 const { lights, spotlight } = createLight(targetWall);
 scene.add(lights);
 camera.lookAt(spotlight.target.getWorldPosition(new THREE.Vector3()));
+
+const box1 = createBox1();
+box1.position.set(0, 0.5, 0);
+scene.add(box1);
+
+const sphere1 = createSphere1();
+sphere1.position.set(2, 2, 0);
+scene.add(sphere1);
+
+const cylinder = createCylinder();
+cylinder.position.set(5, 0, 0);
+scene.add(cylinder);
+
+const tetrahedron = createTetrahedron();
+tetrahedron.position.set(8, 2, 0);
+scene.add(tetrahedron);
 
 const geometry = new THREE.BoxGeometry(2, 2, 2);
 const material = new THREE.MeshStandardMaterial({ color: 0x00ff00 });
