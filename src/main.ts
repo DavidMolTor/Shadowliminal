@@ -2,13 +2,13 @@ import * as THREE from 'three';
 import { createFirstPersonControls } from './controls';
 import { createRoom } from './environment/room';
 import { createLight } from './environment/lights';
+import { Interaction, type InteractiveMesh } from './interaction';
 import {
     createBox1,
     createSphere1,
     createCylinder,
     createTetrahedron,
 } from './interactive_objects';
-type InteractiveMesh = THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
@@ -69,33 +69,14 @@ const updateMovement = createFirstPersonControls(camera, renderer.domElement, ro
 const timer = new THREE.Timer();
 timer.connect(document);
 
-// raycasting setup
-const raycaster = new THREE.Raycaster();
-const middleOfScreen = new THREE.Vector2();
-var hovered: { mesh: InteractiveMesh; originalColor: THREE.Color } | null = null;
+// object manipulation setup
+const interaction = new Interaction(camera, interactables);
 
 function animate() {
     timer.update();
     updateMovement(timer.getDelta());
+    interaction.update();
     renderer.render(scene, camera);
-
-    // selecting objects
-    raycaster.setFromCamera(middleOfScreen, camera);
-    const hits = raycaster.intersectObjects<InteractiveMesh>(interactables, false);
-    const target = hits.length > 0 ? hits[0].object : null;
-    if (target !== (hovered?.mesh ?? null)) {
-        // un-highlight the previously hovered object
-        if (hovered) {
-            hovered.mesh.material.color.copy(hovered.originalColor);
-            hovered = null;
-        }
-        // highlight the newly hovered one
-        if (target) {
-            const color = target.material.color;
-            hovered = { mesh: target, originalColor: color.clone() };
-            color.multiplyScalar(0.25);
-        }
-    }
 }
 
 renderer.setAnimationLoop(animate);
