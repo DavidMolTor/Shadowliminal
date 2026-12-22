@@ -9,24 +9,25 @@
             body {
                 margin: 0;
             }
+            #crosshair {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                width: 16px;
+                height: 16px;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+                z-index: 10;
+                background:
+                    linear-gradient(white, white) center / 100% 2px no-repeat,
+                    linear-gradient(white, white) center / 2px 100% no-repeat;
+                mix-blend-mode: difference;
+            }
         </style>
     </head>
     <body>
         <div id="app"></div>
-        <div
-            style="
-                position: fixed;
-                top: 50%;
-                left: 50%;
-                width: 3px;
-                height: 3px;
-                transform: translate(-50%, -50%);
-                border-radius: 50%;
-                background: black;
-                pointer-events: none;
-                z-index: 10;
-            "
-        ></div>
+        <div id="crosshair"></div>
         <script type="module" src="/src/main.ts"></script>
     </body>
 </html>
