@@ -5,3 +5,5 @@ export * from './cylinder';
 export * from './sphere1';
 export * from './sphere2';
 export * from './tetrahedron';
+export * from './ring';
+export * from './moon';
