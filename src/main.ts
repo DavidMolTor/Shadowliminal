@@ -8,6 +8,7 @@ import {
     createSphere1,
     createCylinder,
     createTetrahedron,
+    createMoon
 } from './interactive_objects';
 
 const scene = new THREE.Scene();
@@ -53,6 +54,11 @@ const tetrahedron = createTetrahedron();
 tetrahedron.position.set(8, 2, 0);
 tetrahedron.castShadow = true;
 interactables.push(tetrahedron);
+
+const moon = createMoon();
+moon.position.set(6, 2, 0);
+moon.castShadow = true;
+interactables.push(moon);
 
 const geometry = new THREE.BoxGeometry(2, 2, 2);
 const material = new THREE.MeshStandardMaterial({ color: 0x00ff00 });
