@@ -6,14 +6,18 @@ type Hovered = { mesh: InteractiveMesh; originalColor: THREE.Color };
 type Held = { mesh: InteractiveMesh; distance: number; offset: THREE.Vector3 };
 
 const HOVER_BRIGHTNESS = 0.25;
+const ROTATION_SPEED = 0.005;
 
 /**
  * This class handles basic object interaction, such as grabbing, moving, and rotating objects.
- * ROTATING OBJECTS IS STILL A TODO!!!
  */
 export class Interaction {
     private readonly camera: THREE.PerspectiveCamera;
     private readonly interactables: InteractiveMesh[];
+
+    private readonly cameraRotation = new THREE.Quaternion();
+    private readonly cameraUp = new THREE.Vector3();
+    private readonly cameraRight = new THREE.Vector3();
 
     private readonly raycaster = new THREE.Raycaster();
     private readonly middleOfScreen = new THREE.Vector2();
@@ -26,6 +30,8 @@ export class Interaction {
         this.camera = camera;
         this.interactables = interactables;
         window.addEventListener('mousedown', this.onMouseDown);
+        window.addEventListener('mousemove', this.onMouseMove);
+        window.addEventListener('contextmenu', this.onContextMenu);
     }
 
     /** Call once per frame, before rendering. */
@@ -37,6 +43,8 @@ export class Interaction {
     /** Remove the event listener (e.g. when switching levels). */
     dispose(): void {
         window.removeEventListener('mousedown', this.onMouseDown);
+        window.removeEventListener('mousemove', this.onMouseMove);
+        window.removeEventListener('contextmenu', this.onContextMenu);
     }
 
     private pickInteractable(): THREE.Intersection<InteractiveMesh> | null {
@@ -64,6 +72,22 @@ export class Interaction {
             // vector from the grabbed point to the object's center
             offset: new THREE.Vector3().subVectors(hit.object.position, hit.point),
         };
+    };
+
+    private onMouseMove = (event: MouseEvent): void => {
+        if (!this.held || (event.buttons & 2) === 0) return;
+
+        this.camera.getWorldQuaternion(this.cameraRotation);
+        this.cameraUp.set(0, 1, 0).applyQuaternion(this.cameraRotation);
+        this.cameraRight.set(1, 0, 0).applyQuaternion(this.cameraRotation);
+
+        const { mesh } = this.held;
+        mesh.rotateOnWorldAxis(this.cameraUp, event.movementX * ROTATION_SPEED);
+        mesh.rotateOnWorldAxis(this.cameraRight, event.movementY * ROTATION_SPEED);
+    };
+
+    private onContextMenu = (event: MouseEvent): void => {
+        if (this.held) event.preventDefault();
     };
 
     private updateHeld(): void {
